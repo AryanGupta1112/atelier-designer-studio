@@ -152,6 +152,10 @@ test("mobile navigation and dialog keyboard access", async ({ page }) => {
   await page.getByRole("button", { name: "New project" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.getByLabel("Project name")).toBeFocused();
+  await page.keyboard.type("Keyboard accessible project");
+  await expect(page.getByLabel("Project name")).toHaveValue(
+    "Keyboard accessible project",
+  );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).not.toBeVisible();
 });

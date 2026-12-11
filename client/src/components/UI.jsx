@@ -93,10 +93,12 @@ export function Modal({ title, children, onClose, wide = false }) {
   useEffect(() => {
     const dialog = ref.current;
     dialog.showModal();
-    const firstField = dialog.querySelector(
-      'input:not([type="checkbox"]), select, textarea, button',
-    );
-    if (firstField instanceof HTMLElement) firstField.focus();
+    requestAnimationFrame(() => {
+      const firstField = dialog.querySelector(
+        'input:not([type="checkbox"]), select, textarea, button',
+      );
+      if (firstField instanceof HTMLElement) firstField.focus();
+    });
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {

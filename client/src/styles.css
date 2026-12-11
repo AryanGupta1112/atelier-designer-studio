@@ -1948,6 +1948,8 @@ td > small {
   }
   .sidebar.open {
     transform: translateX(0);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .sidebar > .wordmark {
     display: none;
@@ -1975,6 +1977,13 @@ td > small {
   }
   .mobile-bar .icon-button:hover {
     background: #ffffff16;
+  }
+  .sidebar-note {
+    padding-top: 18px;
+    padding-bottom: 12px;
+  }
+  .user-row {
+    min-height: 76px;
   }
   .mobile-bar .wordmark > span {
     font-size: 9px;
