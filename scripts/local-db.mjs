@@ -1,14 +1,16 @@
 import { spawn } from "node:child_process";
-import { access, copyFile, mkdir } from "node:fs/promises";
+import { access, chmod, copyFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import net from "node:net";
+import { MongoBinary } from "mongodb-memory-server";
 
 const dbPath = path.resolve(".local/mongo");
-const cacheBinary = path.resolve(
+const executable = process.platform === "win32" ? "mongod.exe" : "mongod";
+const windowsCacheBinary = path.resolve(
   "node_modules/.cache/mongodb-memory-server/mongod-x64-win32-8.3.16.exe",
 );
-const localBinary = path.resolve(".local/mongodb-binaries/mongod.exe");
+const localBinary = path.resolve(`.local/mongodb-binaries/${executable}`);
 await mkdir(dbPath, { recursive: true });
 await mkdir(path.dirname(localBinary), { recursive: true });
 
@@ -39,8 +41,13 @@ try {
   await access(localBinary);
 } catch {
   try {
-    await access(cacheBinary);
-    await copyFile(cacheBinary, localBinary);
+    const cachedBinary =
+      process.platform === "win32"
+        ? windowsCacheBinary
+        : await MongoBinary.getPath();
+    await access(cachedBinary);
+    await copyFile(cachedBinary, localBinary);
+    if (process.platform !== "win32") await chmod(localBinary, 0o755);
   } catch {
     console.error(
       "MongoDB executable is not installed yet. Run npm install first, then retry.",

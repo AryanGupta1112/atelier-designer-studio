@@ -23,6 +23,10 @@ jobs:
       - run: npm audit --omit=dev
       - run: npm test
       - run: npx playwright install --with-deps chromium
-      - run: npm run db:local > /tmp/atelier-mongodb.log 2>&1 &
-      - run: npx wait-on tcp:127.0.0.1:27017
-      - run: npm run test:e2e
+      - name: Run browser workflows
+        run: |
+          npm run db:local > /tmp/atelier-mongodb.log 2>&1 &
+          db_pid=$!
+          trap 'kill "$db_pid" 2>/dev/null || true; wait "$db_pid" 2>/dev/null || true' EXIT
+          npx wait-on --timeout 30000 tcp:127.0.0.1:27017 || { cat /tmp/atelier-mongodb.log; exit 1; }
+          npm run test:e2e
