@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+client/dist/
+.local/
+test-results/
+playwright-report/
+*.log
+.impeccable/mocks/
+.impeccable/config.local.json

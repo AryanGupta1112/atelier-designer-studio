@@ -1,0 +1,24 @@
+/* Responsive rules live alongside their component tokens in styles.css.
+   This file is reserved for consumer-specific print overrides. */
+@media print {
+  .sidebar,
+  .topbar,
+  .mobile-bar,
+  .button,
+  .workspace-footer,
+  .demo-banner {
+    display: none !important;
+  }
+  .workspace {
+    margin: 0 !important;
+  }
+  #main-content {
+    padding: 0 !important;
+  }
+  .detail-cover {
+    height: 180px !important;
+  }
+  body {
+    background: white !important;
+  }
+}
