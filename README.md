@@ -39,7 +39,11 @@ In terminal 1, start the bundled local database runner:
 npm run db:local
 ```
 
-This runs an actual MongoDB `mongod` process on `127.0.0.1:27017`, backed by persistent WiredTiger files in `.local/mongo`. It is not a mocked database. Keep the terminal open. If MongoDB is already running on that port, use it instead.
+This runs an actual MongoDB `mongod` process on `127.0.0.1:27017`, backed by persistent WiredTiger files in `.local/mongo`. It is not a mocked database. The launcher copies the installed MongoDB executable into `.local/mongodb-binaries` and runs it from there, outside npm's dependency cache. Keep the terminal open. If MongoDB is already listening on port 27017, use that server and skip this command.
+
+**Windows note:** An older MongoDB process may still be running from `node_modules`. `npm ci` can’t replace its executable while Windows has it locked. Stop that MongoDB process before running `npm ci`, then run `npm install` if `npm ci` was interrupted. The database launcher now copies the executable into `.local/mongodb-binaries` before starting it, outside `node_modules`, so later installs cannot lock that running file.
+
+If the old MongoDB process was left running after a failed setup, first stop it from its original terminal with **Ctrl+C**. If that terminal is closed, find `mongod-x64-win32-8.3.16.exe` in Task Manager and end that process. Then run `npm install`. For the immediate run, if `http://localhost:5173` is already available, skip `npm run db:local` and use `npm run dev` in a second terminal; port 27017 is already occupied by the existing MongoDB server. In later runs the database launcher will use `.local/mongodb-binaries/mongod.exe`.
 
 In terminal 2:
 

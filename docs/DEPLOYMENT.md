@@ -12,6 +12,8 @@ Build the frontend and let Express serve it. This avoids a cross-origin cookie c
 
 Do not use the local database runner as hosted database infrastructure. Production cookies require HTTPS. Back up MongoDB, restrict database access, and configure retention for demo accounts. Multi-instance hosting needs a shared rate-limit store. Only set `TRUST_PROXY=1` when there is exactly one trusted proxy between visitors and Express; this is an explicit topology assumption, not a general deployment toggle.
 
+The local runner copies the MongoDB executable from `node_modules` into `.local/mongodb-binaries` before it starts the database, avoiding Windows locks if dependencies are reinstalled while MongoDB is running. Ensure port 27017 is available before starting it.
+
 ## Docker
 
 ```bash

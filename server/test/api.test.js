@@ -1,5 +1,7 @@
 import { before, after, test } from "node:test";
 import assert from "node:assert/strict";
+import path from "node:path";
+import { access, copyFile, mkdir } from "node:fs/promises";
 import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import request from "supertest";
@@ -11,8 +13,27 @@ import { Client } from "../src/models/Client.js";
 
 let mongo, app, alice, bob, client, project;
 const password = "ThoughtfulStudio!42";
+const projectRoot = path.resolve(import.meta.dirname, "../..");
+const testBinary = path.join(projectRoot, ".local/mongodb-binaries/mongod.exe");
+await mkdir(path.dirname(testBinary), { recursive: true });
+try {
+  await access(testBinary);
+} catch {
+  const cachedBinary = path.resolve(
+    "node_modules/.cache/mongodb-memory-server/mongod-x64-win32-8.3.16.exe",
+  );
+  try {
+    await copyFile(path.join(projectRoot, cachedBinary), testBinary);
+  } catch {
+    throw new Error(
+      "MongoDB executable missing. Run npm install before tests.",
+    );
+  }
+}
 before(async () => {
-  mongo = await MongoMemoryServer.create();
+  mongo = await MongoMemoryServer.create({
+    binary: { systemBinary: testBinary },
+  });
   await mongoose.connect(mongo.getUri());
   await Promise.all([
     User.init(),
