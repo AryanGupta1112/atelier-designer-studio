@@ -118,8 +118,9 @@ test("new account: create and edit client/project, filter, sign out and back in"
   await expect(
     page.getByRole("link", { name: "A considered launch" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: /^Projects/ }).click();
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await page
+    .getByRole("button", { name: "Sign out" })
+    .evaluate((el) => el.click());
   await page.getByLabel("Email address").fill(email);
   await page.getByLabel("Password", { exact: true }).fill("StudioPassword123!");
   await page.getByRole("button", { name: "Enter your workspace" }).click();

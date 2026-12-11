@@ -97,7 +97,9 @@ export function Modal({ title, children, onClose, wide = false }) {
       const firstField = dialog.querySelector(
         'input:not([type="checkbox"]), select, textarea, button',
       );
-      if (firstField instanceof HTMLElement) firstField.focus();
+      if (firstField instanceof HTMLElement) {
+        firstField.focus({ preventScroll: true });
+      }
     });
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
