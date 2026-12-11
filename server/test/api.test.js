@@ -210,14 +210,18 @@ test("milestones can be added, completed and removed with stale-write protection
   assert.equal(project.milestones.length, 0);
 });
 test("delivery links reject dangerous protocols and support creation/removal", async () => {
-  await alice
-    .post(`/api/projects/${project._id}/deliverables`)
-    .send({
-      revision: project.__v,
-      title: "Unsafe",
-      url: "javascript:alert(1)",
-    })
-    .expect(400);
+  for (const url of [
+    "javascript:alert(1)",
+    "data:text/html,<script>alert(1)</script>",
+    "mailto:hello@example.com",
+    "ftp://example.com/file",
+    "file:///private/document",
+  ]) {
+    await alice
+      .post(`/api/projects/${project._id}/deliverables`)
+      .send({ revision: project.__v, title: "Unsafe", url })
+      .expect(400);
+  }
   let res = await alice
     .post(`/api/projects/${project._id}/deliverables`)
     .send({

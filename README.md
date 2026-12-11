@@ -167,11 +167,9 @@ HTTPS is required in production because session cookies are secure. `APP_ORIGIN`
 
 No hosted public demo is claimed by this repository; run locally or deploy to a Node-capable host with MongoDB. Screenshots above are from the working application.
 
-## AI development experience / Code0 requirement
+## AI development experience / Code0
 
-**Code0 usage is deferred, not completed.** The requester explicitly instructed development to proceed without Code0 for now. Code0 is installed on the development machine, but no successful Code0 development interaction is claimed. Codex assisted with implementation, debugging, testing, and documentation.
-
-The assignment specifically requires 3–5 genuine Code0 activities. This requirement remains outstanding. [AI development notes](docs/AI-DEVELOPMENT.md) provide four concrete follow-up activities with prompts, evidence to preserve, and independent verification steps. They are planned activities, not a fabricated usage log.
+Code0 in VS Code was used for four genuine development reviews: tracing the milestone update flow, reviewing account isolation, reviewing accessibility, and assessing test coverage. Its findings were checked against the implementation and test results; incorrect accessibility findings were documented, and a useful protocol-validation test recommendation was adopted. See the [Code0 activity and verification log](docs/AI-DEVELOPMENT.md) for the prompts, outcomes, and independent checks. Codex also assisted with implementation, debugging, testing, and documentation.
 
 ## Known limitations
 
