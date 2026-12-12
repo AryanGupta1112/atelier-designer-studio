@@ -165,6 +165,8 @@ PORT=4000
 
 HTTPS is required in production because session cookies are secure. `APP_ORIGIN` must match the browser origin exactly. Set `TRUST_PROXY=1` **only** when the server is behind exactly one trusted reverse proxy. Static front-end-only hosting will not run this application. A Dockerfile and Compose configuration are included for reproducible self-hosting. See [deployment notes](docs/DEPLOYMENT.md).
 
+The repository also includes Render and Vercel configuration for a split demo deployment. Follow the [Render + Vercel deployment steps](docs/DEPLOYMENT.md#render-api-with-vercel-frontend); a MongoDB Atlas URI and platform environment settings are required.
+
 No hosted public demo is claimed by this repository; run locally or deploy to a Node-capable host with MongoDB. Screenshots above are from the working application.
 
 ## AI development experience / Code0
