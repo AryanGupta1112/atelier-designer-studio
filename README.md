@@ -165,9 +165,15 @@ PORT=4000
 
 HTTPS is required in production because session cookies are secure. `APP_ORIGIN` must match the browser origin exactly. Set `TRUST_PROXY=1` **only** when the server is behind exactly one trusted reverse proxy. Static front-end-only hosting will not run this application. A Dockerfile and Compose configuration are included for reproducible self-hosting. See [deployment notes](docs/DEPLOYMENT.md).
 
-The repository also includes Render and Vercel configuration for a split demo deployment. Follow the [Render + Vercel deployment steps](docs/DEPLOYMENT.md#render-api-with-vercel-frontend); a MongoDB Atlas URI and platform environment settings are required.
+### Live demo
 
-No hosted public demo is claimed by this repository; run locally or deploy to a Node-capable host with MongoDB. Screenshots above are from the working application.
+- **Application:** [atelier-designer-studio.vercel.app](https://atelier-designer-studio.vercel.app)
+- **API health:** [atelier-designer-studio.vercel.app/api/health](https://atelier-designer-studio.vercel.app/api/health)
+- **API host:** [atelier-api-mag4.onrender.com](https://atelier-api-mag4.onrender.com)
+
+The deployed health endpoint was verified to return `200` with MongoDB connected. The demo workspace creates a private fictional copy for each visitor. Render's free service can sleep when idle and may take time to wake. Screenshots above are from the working application.
+
+The repository includes Render and Vercel configuration for this split deployment. See [deployment steps and environment settings](docs/DEPLOYMENT.md#render-api-with-vercel-frontend).
 
 ## AI development experience / Code0
 
