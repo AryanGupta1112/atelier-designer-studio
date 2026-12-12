@@ -9,3 +9,6 @@ playwright-report/
 *.log
 .impeccable/mocks/
 .impeccable/config.local.json
+
+.vercel/
+.env.local
